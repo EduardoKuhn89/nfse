@@ -121,6 +121,8 @@
 	<parameter name="vRetISSQN" class="java.lang.String"/>
 	<parameter name="ibsCbsRedBC" class="java.lang.String"/>
 	<parameter name="ano" class="java.lang.Integer"/>
+	<parameter name="dataEmissao" class="java.time.LocalDate"/>
+	<parameter name="comCBS" class="java.lang.Boolean"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -1332,7 +1334,7 @@
 						<font fontName="DejaVu Sans" size="6" isBold="true"/>
 						<paragraph leftIndent="2" rightIndent="3"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$P{ano} >= 2029 ? "VALOR LÍQUIDO DA NFS-e + IBS/CBS R$" : $P{ano} >= 2027 ? "VALOR LÍQUIDO DA NFS-e + CBS R$" : "VALOR LÍQUIDO DA NFS-e R$"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$P{ano} >= 2029 ? "VALOR LÍQUIDO DA NFS-e + IBS/CBS R$" : $P{comCBS} ? "VALOR LÍQUIDO DA NFS-e + CBS R$" : "VALOR LÍQUIDO DA NFS-e R$"]]></textFieldExpression>
 				</textField>
 			</band>
 		</groupHeader>
