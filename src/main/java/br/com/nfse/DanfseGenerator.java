@@ -3,7 +3,6 @@ package br.com.nfse;
 import br.com.nfse.dto.danfse.*;
 import br.com.nfse.dto.danfse.DPS.*;
 import br.com.nfse.dto.danfse.IbsCbsNFSe.*;
-import br.com.nfse.utils.DateUtils;
 import br.com.nfse.utils.MunicipioUtils;
 import br.com.nfse.utils.NumberUtils;
 import br.com.nfse.utils.QrCodeUtils;
@@ -18,6 +17,7 @@ import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.Month;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Base64;
@@ -512,7 +512,9 @@ public class DanfseGenerator {
                 result.put("xTpAmb", dps.getInfDPS().getXTpAmb());
             }
 
+            result.put("dataEmissao", dataEmissao.toLocalDate());
             result.put("ano", dataEmissao.getYear());
+            result.put("comCBS", dataEmissao.toLocalDate().compareTo(LocalDate.of(2027, 3, 1)) >= 0);
             result.put("cancelada", cancelada);
 
             putDefaults(result);
